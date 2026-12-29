@@ -1,0 +1,802 @@
+```html
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kardak Çıkarması (1995-1996) | Türk SAT Komandoları ve Kardak Krizi</title>
+  <meta name="description" content="1995-1996 Kardak Krizi kronolojisi, 29 Aralık 1995 diplomatik notası ve Türk SAT Komandolarının Doğu Kardak kayalığına gerçekleştirdiği gece sızma harekâtının detaylı incelemesi.">
+  <meta name="keywords" content="Kardak Çıkarması, Kardak Krizi, SAT Komandoları, 29 Aralık 1995, İkizce Kayalıkları, Türk Deniz Kuvvetleri, Ege Denizi, Bayrak Krizi, Figen Akat">
+  <meta name="author" content="Kardak Çıkarması Tarihî Arşiv">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Kardak Çıkarması | Türk SAT Komandoları Harekâtı">
+  <meta property="og:description" content="37° 02' 56'' K - 27° 08' 51'' D. Kardak Krizi'nin tüm aşamaları, interaktif taktik radar haritası ve SAT sızma harekâtı.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HistoricalEvent",
+    "name": "Kardak Krizi ve SAT Komandoları Harekâtı",
+    "startDate": "1995-12-25",
+    "endDate": "1996-01-31",
+    "location": {
+      "@type": "Place",
+      "name": "Kardak (İkizce) Kayalıkları, Ege Denizi",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.048889,
+        "longitude": 27.1475
+      }
+    },
+    "description": "1995 Aralık ayında Figen Akat gemisinin karaya oturmasıyla başlayan, 29 Aralık 1995 diplomatik notası ve 30-31 Ocak 1996 gecesi Türk SAT komandolarının Doğu Kardak kayalığına çıkışıyla sonuçlanan kriz."
+  }
+  </script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07090b',
+            tactical: '#0f1419',
+            steel: '#1a222b',
+            crimson: '#E30A17',
+            gold: '#C5A059',
+            olive: '#5c6b57'
+          },
+          fontFamily: {
+            heading: ['Oswald', 'sans-serif'],
+            hud: ['Rajdhani', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #07090b;
+      --accent-crimson: #E30A17;
+      --accent-gold: #C5A059;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #e5e7eb;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .tactical-grid {
+      background-image:
+        linear-gradient(to right, rgba(197, 160, 89, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(197, 160, 89, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .scanline {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.09),
+        rgba(0, 0, 0, 0.09) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.35;
+    }
+
+    @keyframes radarSweep {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .radar-sweep-ring {
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(227, 10, 23, 0.28) 55deg, transparent 60deg);
+      animation: radarSweep 7s linear infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 18px rgba(227, 10, 23, 0.45)); }
+      50% { filter: drop-shadow(0 0 38px rgba(227, 10, 23, 0.75)); }
+    }
+
+    .commando-glow {
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    .commando-cutout {
+      filter:
+        drop-shadow(0 0 22px rgba(227, 10, 23, 0.55))
+        drop-shadow(0 -6px 14px rgba(197, 160, 89, 0.35))
+        contrast(1.08)
+        brightness(0.96);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+
+    .commando-cutout-wrap:hover .commando-cutout {
+      transform: scale(1.05);
+      filter:
+        drop-shadow(0 0 32px rgba(227, 10, 23, 0.8))
+        drop-shadow(0 -8px 18px rgba(197, 160, 89, 0.5))
+        contrast(1.14)
+        brightness(1.02);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .glitch-title {
+      position: relative;
+      text-shadow: 0 0 28px rgba(227, 10, 23, 0.55);
+    }
+
+    .glitch-title::before,
+    .glitch-title::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .glitch-title:hover::before {
+      opacity: 0.7;
+      color: #E30A17;
+      transform: translate(-2px, 1px);
+      clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    }
+
+    .glitch-title:hover::after {
+      opacity: 0.7;
+      color: #C5A059;
+      transform: translate(2px, -1px);
+      clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .route-path {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      transition: stroke-dashoffset 4.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .route-path.animate {
+      stroke-dashoffset: 0;
+    }
+
+    .card-tactical {
+      background: linear-gradient(145deg, rgba(15, 20, 25, 0.92), rgba(7, 9, 11, 0.98));
+      border: 1px solid rgba(197, 160, 89, 0.16);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-tactical:hover {
+      border-color: rgba(227, 10, 23, 0.55);
+      box-shadow: 0 12px 35px -10px rgba(227, 10, 23, 0.22);
+      transform: translateY(-4px);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+
+    .accordion-item.open .accordion-content {
+      max-height: 360px;
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+      color: #E30A17;
+    }
+
+    canvas#particlesCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27323f;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E30A17;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-gray-200 antialiased selection:bg-crimson selection:text-white">
+  <div class="scanline" aria-hidden="true"></div>
+
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-gold/15 bg-obsidian/85 backdrop-blur-md">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4" aria-label="Ana Navigasyon">
+      <a href="#hero" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-crimson/15 border border-crimson/50 flex items-center justify-center group-hover:bg-crimson/25 transition">
+          <svg class="w-6 h-6 text-crimson" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+            <path d="M30 12a20 20 0 1 0 0 40 16 16 0 1 1 0-40z"/>
+            <polygon points="44,24 46.8,31.2 54.5,31.4 48.4,36.2 50.6,43.6 44,39.3 37.4,43.6 39.6,36.2 33.5,31.4 41.2,31.2"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-heading text-base sm:text-lg tracking-widest uppercase text-white block">KARDAK 1996</span>
+          <span class="font-hud text-[11px] tracking-[0.22em] text-gold uppercase block">SAT HAREKÂTI</span>
+        </div>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-7 font-hud text-sm tracking-widest uppercase text-gray-300">
+        <li><a href="#kronoloji" class="hover:text-crimson transition">Kronoloji</a></li>
+        <li><a href="#sat-operasyonu" class="hover:text-crimson transition">SAT Harekâtı</a></li>
+        <li><a href="#taktik-harita" class="hover:text-crimson transition">Taktik Radar</a></li>
+        <li><a href="#guc-envanteri" class="hover:text-crimson transition">SAT / SAS</a></li>
+        <li><a href="#sss" class="hover:text-crimson transition">Gerçekler</a></li>
+      </ul>
+
+      <div class="hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-lg bg-tactical border border-gold/25 font-hud text-xs tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+        <span class="text-gold">OP-SAATİ:</span>
+        <span id="hudClock" class="text-white font-semibold tabular-nums">01:40:00</span>
+        <span class="text-gray-600 hidden lg:inline">|</span>
+        <span class="text-gray-400 hidden lg:inline">37°02'56"K 27°08'51"D</span>
+      </div>
+
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-gold/25 text-gray-200 hover:border-crimson transition" aria-label="Menüyü Aç">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-tactical/95 border-b border-gold/20 px-4 py-4 space-y-3 font-hud uppercase tracking-widest text-sm">
+      <a href="#kronoloji" class="block py-2 border-b border-white/5 hover:text-crimson">Kronoloji</a>
+      <a href="#sat-operasyonu" class="block py-2 border-b border-white/5 hover:text-crimson">SAT Harekâtı</a>
+      <a href="#taktik-harita" class="block py-2 border-b border-white/5 hover:text-crimson">Taktik Radar</a>
+      <a href="#guc-envanteri" class="block py-2 border-b border-white/5 hover:text-crimson">SAT / SAS</a>
+      <a href="#sss" class="block py-2 hover:text-crimson">Tarihî Gerçekler</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="relative min-h-screen pt-24 pb-16 flex flex-col items-center justify-center overflow-hidden tactical-grid">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(227,10,23,0.16)_0%,rgba(7,9,11,0.92)_62%,#07090b_100%)]"></div>
+      <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+
+      <div class="absolute w-[320px] h-[320px] sm:w-[540px] sm:h-[540px] lg:w-[680px] lg:h-[680px] rounded-full border border-crimson/20 flex items-center justify-center pointer-events-none">
+        <div class="radar-sweep-ring absolute inset-0 rounded-full"></div>
+        <div class="w-[74%] h-[74%] rounded-full border border-gold/15"></div>
+        <div class="w-[46%] h-[46%] rounded-full border border-dashed border-crimson/25"></div>
+        <div class="absolute inset-x-0 top-1/2 h-px bg-gold/10"></div>
+        <div class="absolute inset-y-0 left-1/2 w-px bg-gold/10"></div>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-tactical/90 border border-gold/35 mb-5 sm:mb-6">
+          <span class="w-2 h-2 rounded-full bg-crimson"></span>
+          <span class="font-hud text-xs sm:text-sm tracking-[0.25em] uppercase text-gold">Ege Denizi • 37° 02' 56" K - 27° 08' 51" D</span>
+        </div>
+
+        <h1 data-text="KARDAK ÇIKARMASI" class="glitch-title font-heading text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold uppercase tracking-[0.06em] text-white leading-none mb-3">
+          KARDAK ÇIKARMASI
+        </h1>
+
+        <p class="font-hud text-sm sm:text-lg md:text-xl tracking-[0.28em] uppercase text-crimson font-semibold mb-4 sm:mb-6">
+          29 Aralık 1995 — 31 Ocak 1996 • Türk SAT Komandoları
+        </p>
+
+        <div class="commando-cutout-wrap relative w-72 h-72 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px] my-1 flex items-center justify-center">
+          <div class="absolute inset-8 rounded-full bg-crimson/20 blur-3xl pointer-events-none"></div>
+          <div class="absolute inset-6 rounded-full border border-crimson/35 shadow-[0_0_45px_rgba(227,10,23,0.28)] pointer-events-none"></div>
+          <div class="absolute inset-3 rounded-full border border-dashed border-gold/40 animate-[spin_28s_linear_infinite] pointer-events-none"></div>
+
+          <img
+            src="1000025344.png"
+            alt="Türk SAT Komandosu"
+            class="commando-cutout commando-glow float-slow relative z-10 w-full h-full object-contain select-none"
+            loading="eager"
+          >
+
+          <svg viewBox="0 0 360 360" class="absolute inset-0 w-full h-full z-20 pointer-events-none" aria-hidden="true">
+            <path d="M180 12 L180 30 M348 180 L330 180 M180 348 L180 330 M12 180 L30 180" stroke="#E30A17" stroke-width="2" stroke-opacity="0.75"/>
+            <path d="M148 12 L212 12 M148 348 L212 348" stroke="#C5A059" stroke-width="1" stroke-opacity="0.5"/>
+          </svg>
+        </div>
+
+        <p class="max-w-2xl text-sm sm:text-base text-gray-300 leading-relaxed mb-8">
+          İkizce Kayalıkları'nda gecenin karanlığını yararak Doğu Kardak'a ulaşan <strong class="text-white">Türk SAT Komandoları</strong>'nın sessiz sızma harekâtı, 29 Aralık 1995 diplomatik notası ve bayrağın onuru.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="#taktik-harita" class="px-7 py-3.5 rounded-lg bg-crimson hover:bg-red-700 text-white font-heading tracking-widest uppercase text-sm sm:text-base transition shadow-lg shadow-crimson/30 flex items-center gap-2">
+            <span>Sızma Haritasını Oynat</span>
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+          </a>
+          <a href="#kronoloji" class="px-7 py-3.5 rounded-lg bg-tactical hover:bg-steel border border-gold/40 text-gold font-heading tracking-widest uppercase text-sm sm:text-base transition">
+            Harekât Kronolojisi
+          </a>
+        </div>
+      </div>
+
+      <a href="#kronoloji" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-gray-400 hover:text-gold transition" aria-label="Aşağı Kaydır">
+        <span class="font-hud text-[11px] tracking-[0.3em] uppercase">Aşağı Kaydır</span>
+        <svg class="w-5 h-5 animate-bounce text-crimson" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+      </a>
+    </section>
+
+    <section id="kronoloji" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <span class="font-hud text-xs sm:text-sm tracking-[0.3em] uppercase text-crimson font-semibold">Zaman Çizelgesi</span>
+        <h2 class="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-wider text-white mt-2">Krizin ve Harekâtın Kronolojisi</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-crimson to-transparent mx-auto mt-4"></div>
+      </div>
+
+      <div class="relative">
+        <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-crimson/60 via-gold/40 to-crimson/20"></div>
+
+        <div class="space-y-10 sm:space-y-14">
+          <article class="relative md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+            <div class="card-tactical rounded-xl p-6 sm:p-8 md:text-right">
+              <span class="inline-block font-hud text-xs tracking-widest uppercase px-3 py-1 rounded bg-crimson/15 text-crimson border border-crimson/30 mb-3">25 Aralık 1995</span>
+              <h3 class="font-heading text-2xl text-white uppercase tracking-wide mb-2">Figen Akat Gemisi Karaya Oturdu</h3>
+              <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                Türk bandıralı kargo gemisi <strong class="text-gray-200">Figen Akat</strong>, Ege Denizi'ndeki Kardak (İkizce) Kayalıkları'nda karaya oturdu. Yunan kurtarma ekiplerinin müdahale teklifi, kaptan tarafından kayalıkların Türk karasularında olduğu belirtilerek reddedildi.
+              </p>
+            </div>
+            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-obsidian border-2 border-crimson shadow-[0_0_15px_#E30A17]"></div>
+            <div class="hidden md:block"></div>
+          </article>
+
+          <article class="relative md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+            <div class="hidden md:block"></div>
+            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-obsidian border-2 border-gold shadow-[0_0_15px_#C5A059]"></div>
+            <div class="card-tactical rounded-xl p-6 sm:p-8 border-gold/35">
+              <span class="inline-block font-hud text-xs tracking-widest uppercase px-3 py-1 rounded bg-gold/15 text-gold border border-gold/40 mb-3">29 Aralık 1995 • Dönüm Noktası</span>
+              <h3 class="font-heading text-2xl text-white uppercase tracking-wide mb-2">Türkiye'nin Diplomatik Notası</h3>
+              <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                Türkiye Cumhuriyeti Dışişleri Bakanlığı, Yunanistan'a resmî diplomatik nota vererek Kardak Kayalıkları'nın <strong class="text-white">Türkiye'nin egemenliğinde</strong> olduğunu bildirdi. Bu tarih, krizin deniz kazasından devletlerarası egemenlik mücadelesine evrildiği gündür.
+              </p>
+            </div>
+          </article>
+
+          <article class="relative md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+            <div class="card-tactical rounded-xl p-6 sm:p-8 md:text-right">
+              <span class="inline-block font-hud text-xs tracking-widest uppercase px-3 py-1 rounded bg-crimson/15 text-crimson border border-crimson/30 mb-3">26 - 29 Ocak 1996</span>
+              <h3 class="font-heading text-2xl text-white uppercase tracking-wide mb-2">Bayrak Krizi ve Askerî Yığınak</h3>
+              <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                Yunan yetkililerin kayalığa bayrak dikmesi ve ardından Türk gazetecilerin aynı kayalığa çıkarak Türk bayrağını göndere çekmesi tansiyonu zirveye taşıdı. İki ülkenin savaş gemileri bölgede konuşlandı; Yunan komandoları Batı Kardak'a yerleşti.
+              </p>
+            </div>
+            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-obsidian border-2 border-crimson shadow-[0_0_15px_#E30A17]"></div>
+            <div class="hidden md:block"></div>
+          </article>
+
+          <article class="relative md:grid md:grid-cols-2 md:gap-12 items-center reveal">
+            <div class="hidden md:block"></div>
+            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-crimson border-2 border-white shadow-[0_0_20px_#E30A17]"></div>
+            <div class="card-tactical rounded-xl p-6 sm:p-8 border-crimson/50 bg-gradient-to-br from-crimson/10 to-tactical">
+              <span class="inline-block font-hud text-xs tracking-widest uppercase px-3 py-1 rounded bg-crimson text-white mb-3">30 - 31 Ocak 1996 • Gece 01:40</span>
+              <h3 class="font-heading text-2xl text-white uppercase tracking-wide mb-2">SAT Çıkarması ve Fiilî Durum</h3>
+              <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                Türk SAT Komandoları, gece karanlığında sessiz bir sızma operasyonuyla Doğu Kardak kayalığına çıkarak Türk bayrağını dikti. Oluşturulan fiilî durum sonrası ABD arabuluculuğunda tarafların çekilmesiyle kriz son buldu.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sat-operasyonu" class="py-20 sm:py-28 bg-tactical/60 border-y border-gold/15 tactical-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <span class="font-hud text-xs sm:text-sm tracking-[0.3em] uppercase text-gold font-semibold">Özel Dosya • Gizli Harekât</span>
+          <h2 class="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-wider text-white mt-2">
+            SAT Komandoları ve Sessiz Sızma Harekâtı
+          </h2>
+          <p class="text-gray-400 mt-4 text-base sm:text-lg leading-relaxed">
+            Kardak, birbirine yaklaşık <strong class="text-white">325 metre</strong> mesafedeki iki ayrı kayalıktan oluşur. Yunan birliklerinin tuttuğu kayalığa sıcak çatışma riskiyle saldırmak yerine, yan kayalığa (Doğu Kardak / İkizce) fark edilmeden çıkarak egemenlik iradesini ortaya koyma kararı alındı.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <div class="card-tactical rounded-xl p-6">
+            <div class="w-12 h-12 rounded-lg bg-crimson/15 border border-crimson/40 flex items-center justify-center mb-5 text-crimson">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </div>
+            <h3 class="font-heading text-xl text-white uppercase tracking-wide mb-2">Gece ve Sessiz Yaklaşma</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Zifiri karanlıkta Gümüşlük / Bodrum istikametinden hareket eden SAT timleri, deniz radarlarına minimum iz verecek alçak profilli Zodiac botlarla bölgeye yaklaştı.
+            </p>
+          </div>
+
+          <div class="card-tactical rounded-xl p-6">
+            <div class="w-12 h-12 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center mb-5 text-gold">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </div>
+            <h3 class="font-heading text-xl text-white uppercase tracking-wide mb-2">Helikopter Aldatma Unsurları</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Harekâtın en kritik anlarında bölgede görev yapan Türk helikopterleri alçak uçuş ve ses örtüsü sağlayarak Yunan radar ve gözcülerinin dikkatini farklı yöne çekti.
+            </p>
+          </div>
+
+          <div class="card-tactical rounded-xl p-6">
+            <div class="w-12 h-12 rounded-lg bg-crimson/15 border border-crimson/40 flex items-center justify-center mb-5 text-crimson">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+            </div>
+            <h3 class="font-heading text-xl text-white uppercase tracking-wide mb-2">Kürek Çekme ve Bayrak</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Dönemin anlatılarında öne çıkan detaya göre, tam sessizlik için bot motoru kapatılıp kürek çekilerek kayalığa yanaşıldı. Saat 01:40 civarında Türk bayrağı Doğu Kardak'a dikildi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="taktik-harita" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="font-hud text-xs sm:text-sm tracking-[0.3em] uppercase text-crimson font-semibold">İnteraktif Simülasyon</span>
+          <h2 class="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-wider text-white mt-2">
+            Taktik Radar ve Sızma Rotası
+          </h2>
+          <p class="text-gray-400 mt-2 text-sm sm:text-base max-w-2xl">
+            Bodrum yönünden çıkış yapan SAT Zodiac botlarının, Yunan gemi ve gözcü unsurlarının oluşturduğu risk çemberini aşarak Doğu Kardak kayalığına ulaşmasını simüle edin.
+          </p>
+        </div>
+
+        <button id="playRouteBtn" class="shrink-0 px-6 py-3 rounded-lg bg-crimson hover:bg-red-700 text-white font-heading uppercase tracking-widest text-sm transition flex items-center gap-2 shadow-lg shadow-crimson/25">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+          <span id="playRouteLabel">Rotayı Oynat</span>
+        </button>
+      </div>
+
+      <div class="rounded-2xl border border-gold/30 bg-[#080c10] overflow-hidden shadow-2xl reveal">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-gold/20 bg-tactical font-hud text-xs tracking-widest uppercase">
+          <div class="flex items-center gap-4">
+            <span class="text-gold">SEKTÖR: <strong class="text-white">EGE-İKİZCE</strong></span>
+            <span class="text-gray-500">|</span>
+            <span class="text-gray-300">MESAFE: <strong class="text-white">~325m</strong> (İki Kayalık Arası)</span>
+          </div>
+          <div id="radarStatus" class="text-crimson font-semibold">DURUM: SİMÜLASYON HAZIR</div>
+        </div>
+
+        <div class="relative w-full aspect-[16/9] min-h-[300px] max-h-[540px]">
+          <svg viewBox="0 0 960 520" class="w-full h-full block" role="img" aria-label="Kardak Kayalıkları taktik sızma haritası">
+            <defs>
+              <radialGradient id="seaBg" cx="50%" cy="50%" r="70%">
+                <stop offset="0%" stop-color="#0e1821"/>
+                <stop offset="100%" stop-color="#06090c"/>
+              </radialGradient>
+              <pattern id="smallGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(197,160,89,0.08)" stroke-width="1"/>
+              </pattern>
+            </defs>
+
+            <rect width="960" height="520" fill="url(#seaBg)"/>
+            <rect width="960" height="520" fill="url(#smallGrid)"/>
+
+            <path d="M 820 0 L 960 0 L 960 520 L 790 520 Q 760 390 805 280 Q 845 160 820 0 Z" fill="#17201c" stroke="#5c6b57" stroke-width="2"/>
+            <text x="845" y="245" fill="#C5A059" font-family="Rajdhani" font-size="16" font-weight="700" letter-spacing="2">BODRUM /</text>
+            <text x="840" y="266" fill="#C5A059" font-family="Rajdhani" font-size="16" font-weight="700" letter-spacing="2">GÜMÜŞLÜK</text>
+            <text x="842" y="290" fill="#9ca3af" font-family="Inter" font-size="11">Türk Ana Karası</text>
+
+            <g transform="translate(270, 235)">
+              <circle r="92" fill="rgba(59,130,246,0.06)" stroke="rgba(59,130,246,0.35)" stroke-dasharray="6 5" stroke-width="1.5"/>
+              <path d="M -32 -10 Q -18 -30 16 -24 Q 36 -8 28 20 Q 2 34 -24 18 Z" fill="#27313b" stroke="#64748b" stroke-width="2"/>
+              <text x="-48" y="54" fill="#93c5fd" font-family="Rajdhani" font-size="15" font-weight="700" letter-spacing="1.5">BATI KARDAK</text>
+              <text x="-52" y="72" fill="#94a3b8" font-family="Inter" font-size="11">(Yunan Gözcü Noktası)</text>
+            </g>
+
+            <g transform="translate(495, 255)">
+              <circle r="58" fill="rgba(227,10,23,0.08)" stroke="rgba(227,10,23,0.45)" stroke-dasharray="5 5" stroke-width="1.5"/>
+              <path d="M -28 -12 Q -10 -28 22 -18 Q 34 2 20 22 Q -4 28 -26 14 Z" fill="#2a333c" stroke="#E30A17" stroke-width="2"/>
+              <line x1="2" y1="-8" x2="2" y2="-40" stroke="#ffffff" stroke-width="2"/>
+              <rect x="3" y="-40" width="22" height="14" fill="#E30A17"/>
+              <circle cx="11" cy="-33" r="3.5" fill="#ffffff"/>
+              <text x="-50" y="52" fill="#E30A17" font-family="Rajdhani" font-size="16" font-weight="700" letter-spacing="1.5">DOĞU KARDAK</text>
+              <text x="-46" y="70" fill="#e5e7eb" font-family="Inter" font-size="11">(SAT Çıkarma Noktası)</text>
+            </g>
+
+            <line x1="304" y1="242" x2="465" y2="252" stroke="#C5A059" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text x="358" y="232" fill="#C5A059" font-family="Rajdhani" font-size="13" font-weight="600">~325 m</text>
+
+            <g transform="translate(155, 130)">
+              <polygon points="0,-10 26,0 0,10 5,0" fill="#3b82f6" opacity="0.85"/>
+              <text x="-20" y="26" fill="#93c5fd" font-family="Rajdhani" font-size="11">Yunan Gemi Devriyesi</text>
+            </g>
+            <g transform="translate(195, 365)">
+              <polygon points="0,-10 26,0 0,10 5,0" fill="#3b82f6" opacity="0.85"/>
+            </g>
+
+            <path id="satRoute" class="route-path" d="M 800 320 C 730 390, 620 435, 555 375 C 510 335, 510 295, 498 272" fill="none" stroke="#E30A17" stroke-width="4" stroke-linecap="round"/>
+
+            <g id="zodiacIcon" transform="translate(800,320)" opacity="0">
+              <circle r="10" fill="#E30A17" stroke="#ffffff" stroke-width="2"/>
+              <circle r="18" fill="none" stroke="#E30A17" stroke-width="1.5" opacity="0.6"/>
+            </g>
+
+            <g transform="translate(36, 446)" font-family="Rajdhani" font-size="13">
+              <rect x="0" y="0" width="240" height="52" rx="6" fill="rgba(7,9,11,0.85)" stroke="rgba(197,160,89,0.28)"/>
+              <line x1="16" y1="18" x2="46" y2="18" stroke="#E30A17" stroke-width="3"/>
+              <text x="56" y="22" fill="#e5e7eb">SAT Sızma Rotası (Sessiz Yaklaşma)</text>
+              <circle cx="31" cy="36" r="5" fill="#3b82f6"/>
+              <text x="56" y="40" fill="#e5e7eb">Yunan Deniz / Gözcü Unsurları</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="guc-envanteri" class="py-20 sm:py-28 bg-tactical/50 border-t border-gold/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-16 reveal">
+          <div class="card-tactical rounded-xl p-6 text-center">
+            <div class="font-heading text-4xl sm:text-5xl text-crimson font-bold tabular-nums counter" data-target="325">0</div>
+            <div class="font-hud text-xs sm:text-sm tracking-widest uppercase text-gold mt-2">Metre Kayalık Aralığı</div>
+          </div>
+          <div class="card-tactical rounded-xl p-6 text-center">
+            <div class="font-heading text-4xl sm:text-5xl text-white font-bold tabular-nums counter" data-target="1996">0</div>
+            <div class="font-hud text-xs sm:text-sm tracking-widest uppercase text-gold mt-2">Harekât Yılı</div>
+          </div>
+          <div class="card-tactical rounded-xl p-6 text-center">
+            <div class="font-heading text-4xl sm:text-5xl text-crimson font-bold tabular-nums counter" data-target="37">0</div>
+            <div class="font-hud text-xs sm:text-sm tracking-widest uppercase text-gold mt-2">Gün Süren Kriz Süreci</div>
+          </div>
+          <div class="card-tactical rounded-xl p-6 text-center">
+            <div class="font-heading text-4xl sm:text-5xl text-white font-bold tabular-nums counter" data-target="100">0</div>
+            <div class="font-hud text-xs sm:text-sm tracking-widest uppercase text-gold mt-2">% Sızma Başarısı</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+          <div class="card-tactical rounded-xl p-7">
+            <span class="font-hud text-xs tracking-[0.25em] uppercase text-crimson font-semibold">Su Altı Taarruz</span>
+            <h3 class="font-heading text-2xl sm:text-3xl text-white uppercase mt-1 mb-3">SAT Komandoları</h3>
+            <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+              Türk Deniz Kuvvetleri'ne bağlı elit özel kuvvet birliğidir. Deniz, kara ve havadan sızma, keşif, baskın ve özel taarruz görevlerini icra eder. Kardak'ta Doğu kayalığına çıkarak tarihî görevi gerçekleştirmiştir.
+            </p>
+          </div>
+          <div class="card-tactical rounded-xl p-7">
+            <span class="font-hud text-xs tracking-[0.25em] uppercase text-gold font-semibold">Su Altı Savunma</span>
+            <h3 class="font-heading text-2xl sm:text-3xl text-white uppercase mt-1 mb-3">SAS Komandoları</h3>
+            <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+              Deniz mayınları, patlayıcı imha (EOD), kıyı savunması ve su altı engellerinin temizlenmesi konularında uzmanlaşmış birliktir. SAT ile birlikte Deniz Kuvvetleri'nin caydırıcı gücünün temel taşını oluşturur.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sss" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="font-hud text-xs sm:text-sm tracking-[0.3em] uppercase text-crimson font-semibold">Tarihî Gerçekler</span>
+        <h2 class="font-heading text-3xl sm:text-5xl font-bold uppercase tracking-wider text-white mt-2">Merak Edilenler</h2>
+      </div>
+
+      <div class="space-y-4 reveal">
+        <div class="accordion-item card-tactical rounded-xl overflow-hidden">
+          <button class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading text-lg uppercase tracking-wide text-white hover:text-gold transition">
+            <span>29 Aralık 1995 tarihi neden kritik?</span>
+            <span class="accordion-icon text-2xl text-gold transition-transform duration-300">+</span>
+          </button>
+          <div class="accordion-content px-6 text-gray-400 text-sm sm:text-base leading-relaxed">
+            <p class="pb-5">25 Aralık'ta Figen Akat gemisinin karaya oturmasıyla başlayan yerel tartışma, <strong class="text-white">29 Aralık 1995'te</strong> Türkiye'nin Yunanistan'a verdiği diplomatik nota ile resmî bir egemenlik uyuşmazlığına dönüştü.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item card-tactical rounded-xl overflow-hidden">
+          <button class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading text-lg uppercase tracking-wide text-white hover:text-gold transition">
+            <span>SAT komandoları neden yan kayalığa çıktı?</span>
+            <span class="accordion-icon text-2xl text-gold transition-transform duration-300">+</span>
+          </button>
+          <div class="accordion-content px-6 text-gray-400 text-sm sm:text-base leading-relaxed">
+            <p class="pb-5">Kardak birbirine yaklaşık 325 metre mesafedeki iki kayalıktan oluşur. Yunan askerlerinin bulunduğu kayalığa doğrudan baskın yapmak sıcak çatışma doğuracağı için, boş olan diğer kayalığa (Doğu Kardak) sessizce çıkarak fiilî durum yaratma stratejisi izlendi.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item card-tactical rounded-xl overflow-hidden">
+          <button class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading text-lg uppercase tracking-wide text-white hover:text-gold transition">
+            <span>Kriz nasıl sona erdi?</span>
+            <span class="accordion-icon text-2xl text-gold transition-transform duration-300">+</span>
+          </button>
+          <div class="accordion-content px-6 text-gray-400 text-sm sm:text-base leading-relaxed">
+            <p class="pb-5">SAT komandolarının 31 Ocak 1996 sabahında kayalıkta Türk bayrağını dalgalandırması dengeleri değiştirdi. ABD Başkanı Bill Clinton'ın devreye girmesiyle iki tarafın da kayalıklardan ve bölgeden çekilmesi üzerinde anlaşıldı.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-gold/20 bg-[#050708] py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <p class="font-heading text-xl uppercase tracking-widest text-white">Kardak Çıkarması <span class="text-crimson">1995-1996</span></p>
+        <p class="font-hud text-xs tracking-[0.25em] uppercase text-gold mt-1">37° 02' 56" K - 27° 08' 51" D • Ege Denizi</p>
+      </div>
+      <p class="text-gray-400 text-sm italic">
+        "Egemenlik verilmez, alınır." — Türk Deniz Kuvvetleri &amp; SAT Komandoları anısına.
+      </p>
+      <div class="flex items-center gap-4 font-hud text-xs uppercase tracking-widest text-gray-400">
+        <a href="#hero" class="hover:text-crimson transition">Yukarı Dön</a>
+        <span>•</span>
+        <a href="#taktik-harita" class="hover:text-crimson transition">Taktik Radar</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      const hudClock = document.getElementById('hudClock');
+      let opSeconds = 1 * 3600 + 40 * 60;
+      setInterval(() => {
+        opSeconds = (opSeconds + 1) % 86400;
+        const h = String(Math.floor(opSeconds / 3600)).padStart(2, '0');
+        const m = String(Math.floor((opSeconds % 3600) / 60)).padStart(2, '0');
+        const s = String(opSeconds % 60).padStart(2, '0');
+        if (hudClock) hudClock.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+
+      const canvas = document.getElementById('particlesCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const resize = () => {
+          canvas.width = canvas.offsetWidth;
+          canvas.height = canvas.offsetHeight;
+        };
+        resize();
+        window.addEventListener('resize', resize);
+
+        for (let i = 0; i < 55; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.8 + 0.4,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: -Math.random() * 0.45 - 0.1,
+            a: Math.random() * 0.5 + 0.15
+          });
+        }
+
+        const draw = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.r > 1.5 ? `rgba(227,10,23,${p.a})` : `rgba(197,160,89,${p.a})`;
+            ctx.fill();
+          });
+          requestAnimationFrame(draw);
+        };
+        draw();
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          let current = 0;
+          const step = Math.max(1, Math.ceil(target / 45));
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              el.textContent = target;
+              clearInterval(timer);
+            } else {
+              el.textContent = current;
+            }
+          }, 28);
+          counterObserver.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+      const playBtn = document.getElementById('playRouteBtn');
+      const playLabel = document.getElementById('playRouteLabel');
+      const satRoute = document.getElementById('satRoute');
+      const zodiacIcon = document.getElementById('zodiacIcon');
+      const radarStatus = document.getElementById('radarStatus');
+
+      let routeTimer = null;
+      const playSimulation = () => {
+        if (!satRoute || !zodiacIcon) return;
+        satRoute.classList.remove('animate');
+        void satRoute.offsetWidth;
+        satRoute.classList.add('animate');
+        if (radarStatus) radarStatus.textContent = 'DURUM: SAT ZODIAC SIZMA HALİNDE...';
+        if (playLabel) playLabel.textContent = 'Tekrar Oynat';
+
+        const totalLength = satRoute.getTotalLength();
+        const duration = 4200;
+        const startTime = performance.now();
+        zodiacIcon.setAttribute('opacity', '1');
+
+        if (routeTimer) cancelAnimationFrame(routeTimer);
+        const animateBoat = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const pt = satRoute.getPointAtLength(progress * totalLength);
+          zodiacIcon.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+          if (progress < 1) {
+            routeTimer = requestAnimationFrame(animateBoat);
+          } else if (radarStatus) {
+            radarStatus.textContent = 'DURUM: DOĞU KARDAK\'A ÇIKILDI — BAYRAK DİKİLDİ!';
+          }
+        };
+        routeTimer = requestAnimationFrame(animateBoat);
+      };
+
+      if (playBtn) playBtn.addEventListener('click', playSimulation);
+
+      document.querySelectorAll('.accordion-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.accordion-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+```
